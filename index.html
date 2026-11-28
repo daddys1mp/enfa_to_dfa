@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  PERSON 4 - Frontend layout + styling + DFA graph drawing
+  Owns: index.html, style.css, graph.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ε-NFA to DFA Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ε-NFA → DFA Converter</h1>
+    <p>Subset construction with ε-closure, step-by-step working and state diagram</p>
+  </header>
+
+  <main>
+    <!-- ============ INPUT ============ -->
+    <section class="card" id="input-card">
+      <h2>1. Enter the ε-NFA</h2>
+
+      <label>States <small>(comma separated)</small>
+        <input id="states" placeholder="q0, q1, q2">
+      </label>
+      <label>Alphabet <small>(comma separated, no ε)</small>
+        <input id="alphabet" placeholder="a, b, c">
+      </label>
+      <div class="row">
+        <label>Start state
+          <input id="start" placeholder="q0">
+        </label>
+        <label>Final states
+          <input id="finals" placeholder="q2">
+        </label>
+      </div>
+      <label>Transitions <small>(one per line: <code>from symbol to</code>; use <code>eps</code> for ε)</small>
+        <textarea id="transitions" rows="9" placeholder="q0 a q0&#10;q0 eps q1&#10;q1 b q1"></textarea>
+      </label>
+
+      <div class="buttons">
+        <button id="btn-convert" class="primary">Convert to DFA</button>
+        <button id="btn-example">Load example</button>
+        <button id="btn-clear">Clear</button>
+      </div>
+      <div id="error" class="error" hidden></div>
+    </section>
+
+    <!-- ============ OUTPUT ============ -->
+    <section id="output" hidden>
+      <div class="card">
+        <h2>2. ε-closures</h2>
+        <div id="closures" class="chips"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. DFA transition table</h2>
+        <div class="table-wrap"><table id="dfa-table"></table></div>
+        <p class="legend">→ start state &nbsp; * accepting state &nbsp; ∅ dead (trap) state</p>
+      </div>
+
+      <div class="card">
+        <h2>4. State diagram</h2>
+        <div id="graph"></div>
+      </div>
+
+      <div class="card">
+        <h2>5. Step-by-step working</h2>
+        <details>
+          <summary>Show how each DFA transition was computed</summary>
+          <div class="table-wrap"><table id="steps-table"></table></div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>6. Test strings</h2>
+        <div class="row">
+          <input id="words" placeholder="abc, aabbcc, ca   (leave an item empty for ε)">
+          <button id="btn-test" class="primary">Test</button>
+        </div>
+        <div class="table-wrap"><table id="test-table"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Theory of Computation mini-project</footer>
+
+  <script src="graph.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
